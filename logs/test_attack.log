@@ -1,0 +1,23 @@
+﻿# --- PHASE 1: RECONNAISSANCE SILENCIEUSE ---
+[2026-05-06 02:15:10] IDS: Low-rate SYN scan detected from 192.168.1.150 (Internal Segment)
+[2026-05-06 02:20:45] WEB_SRV: Unusual User-Agent "Mozilla/5.0 (compatible; Nmap Scripting Engine)" on /api/v1/status
+
+# --- PHASE 2: EXPLOITATION & ACCÈS INITIAL ---
+[2026-05-06 03:05:12] APACHE: PHP Remote Code Execution attempt blocked on /upload.php
+[2026-05-06 03:10:05] APACHE: Successful exploit - File 'web_shell.php' uploaded to /var/www/html/uploads/
+[2026-05-06 03:12:44] BASH: id && whoami (Executed via web_shell.php as user: www-data)
+
+# --- PHASE 3: ÉLÉVATION DE PRIVILÈGES ---
+[2026-05-06 04:00:15] BASH: find / -perm -4000 -type f 2>/dev/null (Searching for SUID binaries)
+[2026-05-06 04:05:22] KERNEL: Exploitation attempt of CVE-2024-XXXX (Local Privilege Escalation)
+[2026-05-06 04:05:25] SUDO: www-data : TTY=unknown ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/bash
+
+# --- PHASE 4: PERSISTANCE & MOUVEMENT LATÉRAL ---
+[2026-05-06 05:30:10] CRON: New job added by root: @reboot /tmp/.hidden_agent
+[2026-05-06 06:00:45] SSH: Connection established from 127.0.0.1 to DB_SRV (192.168.1.10) using stolen SSH key
+[2026-05-06 06:15:33] DB_SRV: SQL Dump initiated on 'customers_db' to /tmp/backup.sql
+
+# --- PHASE 5: EXFILTRATION & EFFACEMENT DES TRACES ---
+[2026-05-06 07:45:12] NETFLOW: High volume outbound traffic to 45.33.22.11 (Port 443) - 2.5GB transferred
+[2026-05-06 08:00:05] BASH: rm -rf /var/log/apache2/* && history -c
+[2026-05-06 08:05:00] BEHAVIOR_DNA_ALERT: Anomalie critique - Déviation du profil utilisateur 'admin' détectée.

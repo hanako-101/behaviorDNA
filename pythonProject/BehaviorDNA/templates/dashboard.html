@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BehaviorDNA Pro | Enterprise SOC Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-3.0.0.min.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <span>Behavior<span>DNA</span></span>
+                <span class="badge">PRO</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-tab="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Threat Overview</span>
+                </div>
+                <div class="menu-item" data-tab="investigation">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Investigation</span>
+                </div>
+                <div class="menu-item" data-tab="ai-analysis">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analysis</span>
+                </div>
+                <div class="menu-item" data-tab="response">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Response</span>
+                </div>
+                <div class="menu-item" data-tab="forensics">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Forensics</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span>System Active</span>
+                </div>
+                <div class="version">v4.0.0</div>
+            </div>
+        </aside>
+        
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Threat Intelligence Dashboard</h1>
+                    <p>AI-Powered Behavioral Threat Detection Platform</p>
+                </div>
+                <div class="header-right">
+                    <div class="live-badge">
+                        <span class="live-dot"></span>
+                        <span>LIVE MONITORING</span>
+                    </div>
+                    <div class="time-display" id="currentTime"></div>
+                    <div class="model-badge" id="modelBadge">🧬 ML Engine Ready</div>
+                </div>
+            </header>
+            
+            <!-- TAB: THREAT OVERVIEW -->
+            <div id="overview-tab" class="tab-content active">
+                <!-- THREAT OVERVIEW CARDS -->
+                <div class="cards-grid">
+                    <div class="threat-card" id="threatCard">
+                        <div class="card-label">THREAT SCORE</div>
+                        <div class="card-value" id="threatScore">0<span>%</span></div>
+                        <div class="card-trend">
+                            <i class="fas fa-chart-line"></i>
+                            <span id="riskTrend">Based on kill chain progression</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="threatProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-card">
+                        <div class="card-label">DETECTED GROUP</div>
+                        <div class="card-value" id="detectedGroup">—</div>
+                        <div class="card-trend">
+                            <i class="fas fa-dna"></i>
+                            <span id="dnaMatch">DNA Match: —</span>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-card">
+                        <div class="card-label">NEXT PREDICTED ACTION</div>
+                        <div class="card-value" id="nextAction">—</div>
+                        <div class="card-trend">
+                            <i class="fas fa-clock"></i>
+                            <span id="imminentTag">Awaiting analysis</span>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-card">
+                        <div class="card-label">MODEL CONFIDENCE</div>
+                        <div class="card-value" id="confidence">—<span>%</span></div>
+                        <div class="card-trend">
+                            <i class="fas fa-microchip"></i>
+                            <span>LSTM + Autoencoder</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MAIN GRID -->
+                <div class="dashboard-grid">
+                    <!-- LEFT COLUMN -->
+                    <div class="grid-col">
+                        <!-- Live Event Feed -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <span>LIVE EVENT FEED</span>
+                                <span class="badge-sm" id="eventCount">0 events</span>
+                            </div>
+                            <div class="event-feed" id="eventFeed">
+                                <div class="event-placeholder">Waiting for events...</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Attack Kill Chain -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-link"></i>
+                                <span>ATTACK KILL CHAIN</span>
+                                <span class="badge-sm" id="killChainProgress">0/8</span>
+                            </div>
+                            <div class="kill-chain" id="killChain"></div>
+                        </div>
+                        
+                        <!-- AI Explanation -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-brain"></i>
+                                <span>WHY WAS THIS FLAGGED?</span>
+                                <span class="badge-sm">XAI</span>
+                            </div>
+                            <div class="ai-explanation" id="aiExplanation">
+                                <div class="explanation-placeholder">Run analysis to see AI reasoning</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT COLUMN -->
+                    <div class="grid-col">
+                        <!-- Threat Evolution Chart -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-chart-line"></i>
+                                <span>THREAT EVOLUTION</span>
+                                <span class="badge-sm">Last 30 events</span>
+                            </div>
+                            <div id="threatChart" style="height: 220px;"></div>
+                        </div>
+                        
+                        <!-- Behavioral Visualization -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>BEHAVIORAL MAP</span>
+                                <span class="badge-sm">UMAP + DBSCAN</span>
+                            </div>
+                            <div id="clusterChart" style="height: 220px;"></div>
+                        </div>
+                        
+                        <!-- Radar Chart -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <i class="fas fa-chart-radar"></i>
+                                <span>BEHAVIORAL PROFILE</span>
+                                <span class="badge-sm">Multi-dimensional</span>
+                            </div>
+                            <div id="radarChart" style="height: 240px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BOTTOM ROW -->
+                <div class="bottom-row">
+                    <!-- Active Defense Panel -->
+                    <div class="defense-panel" id="defensePanel">
+                        <div class="defense-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>ACTIVE DEFENSE</span>
+                            <span class="severity-tag" id="severityTag">MONITORING</span>
+                        </div>
+                        <div class="defense-action" id="defenseAction">No active threat</div>
+                        <div class="defense-desc" id="defenseDesc">System is monitoring for suspicious activity</div>
+                        <div class="defense-buttons" id="defenseButtons">
+                            <button class="action-btn disabled">Block IP</button>
+                            <button class="action-btn disabled">Quarantine</button>
+                            <button class="action-btn disabled">Kill Process</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Session Statistics -->
+                    <div class="stats-panel">
+                        <div class="stats-header">SESSION STATISTICS</div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Actions</span>
+                                <span class="stat-value" id="statActions">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Malicious %</span>
+                                <span class="stat-value" id="statMalicious">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Kill Chain</span>
+                                <span class="stat-value" id="statKillChain">0/8</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Source IP</span>
+                                <span class="stat-value" id="statIP">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Forensic Report -->
+                    <div class="forensic-panel">
+                        <div class="forensic-header">
+                            <span>FORENSIC REPORT</span>
+                            <button class="export-btn" id="exportBtn" disabled>⬇ EXPORT</button>
+                        </div>
+                        <div class="forensic-content" id="forensicContent">
+                            No report available. Run analysis to generate.
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /overview-tab -->
+            
+            <!-- TAB: INVESTIGATION -->
+            <div id="investigation-tab" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-search"></i>
+                        <span>DEEP INVESTIGATION</span>
+                    </div>
+                    <div id="investigation-content" class="investigation-content">
+                        <div class="placeholder">Select an alert to investigate...</div>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-header">
+                        <i class="fas fa-history"></i>
+                        <span>ALERT TIMELINE</span>
+                    </div>
+                    <div id="timelineChart" style="height: 200px;"></div>
+                </div>
+            </div>
+            
+            <!-- TAB: AI ANALYSIS -->
+            <div id="ai-analysis-tab" class="tab-content">
+                <div id="ai-analysis-content">
+                    <div class="placeholder">Run an analysis first to see AI explanations</div>
+                </div>
+            </div>
+            
+            <!-- TAB: RESPONSE -->
+            <div id="response-tab" class="tab-content">
+                <div id="response-content">
+                    <div class="placeholder">No active threat to respond to</div>
+                </div>
+            </div>
+            
+            <!-- TAB: FORENSICS -->
+            <div id="forensics-tab" class="tab-content">
+                <div id="forensics-content">
+                    <div class="placeholder">No report available. Run analysis to generate.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
